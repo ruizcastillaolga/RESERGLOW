@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Collections;
+import java.util.List;
+
 
 @RestController
 @RequestMapping("/controladorempresa")
@@ -20,7 +23,12 @@ public class EmpresaControlador {
     }
 
     @PostMapping
-    public ResponseEntity<String> crearEmpresa(@RequestBody EmpresaAlta empresa) {
+    public ResponseEntity<List<String>> crearEmpresa(@RequestBody EmpresaAlta empresa) {
+
+        List<String> errores = empresa.validar();
+        if(!errores.isEmpty()) {
+            return ResponseEntity.badRequest().body(errores);
+        }
 
         boolean resultado = servicio.guardarEmpresa(
 
@@ -31,9 +39,9 @@ public class EmpresaControlador {
                 empresa.getDescripcion());
 
         if (resultado == true) {
-            return ResponseEntity.ok("Empresa creada correctamente");
+            return ResponseEntity.ok(Collections.singletonList("Empresa creada correctamente"));
         } else {
-            return ResponseEntity.badRequest().body("Error al crear la empresa");
+            return ResponseEntity.badRequest().body(Collections.singletonList("Error al crear la empresa"));
         }
     }
 }
