@@ -1,5 +1,8 @@
 package com.olga.reserglow.datos;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ClienteAlta {
 
     private String nombre;
@@ -7,6 +10,28 @@ public class ClienteAlta {
     private String contrasena;
 
     public ClienteAlta() {
+    }
+
+    public List<String> validar() {
+
+        List<String> errores = new ArrayList<>();
+
+        if(nombre == null || nombre.isEmpty()) {
+            errores.add("El nombre no puede estar vacío");
+        }
+        if(correo == null || correo.isEmpty()) {
+            errores.add("El correo no puede estar vacío");
+        } else if(!correo.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
+            errores.add("El correo debe tener un formato válido");
+        }
+        if(contrasena == null || contrasena.isEmpty()) {
+            errores.add("La contraseña no puede estar vacía");
+        } else if(contrasena.length() < 5) {
+            errores.add("La contraseña debe tener al menos 5 caracteres");
+        } else if(!contrasena.matches("^(?=.*[A-Z])(?=.*\\d).*$")) {
+            errores.add("La contraseña debe incluir al menos una mayúscula y un dígito");
+        }
+        return errores;
     }
 
     public String getNombre() {

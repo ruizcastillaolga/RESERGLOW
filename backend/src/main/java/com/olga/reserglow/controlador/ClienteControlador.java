@@ -5,6 +5,9 @@ import com.olga.reserglow.servicio.ClienteServicio;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collections;
+import java.util.List;
+
 @RestController
 @RequestMapping("/controladorclientes")
 public class ClienteControlador {
@@ -16,7 +19,12 @@ public class ClienteControlador {
     }
 
     @PostMapping
-    public ResponseEntity<String> crearCliente(@RequestBody ClienteAlta cliente) {
+    public ResponseEntity<List<String>> crearCliente(@RequestBody ClienteAlta cliente) {
+
+        List<String> errores = cliente.validar();
+        if(!errores.isEmpty()) {
+            return ResponseEntity.badRequest().body(errores);
+        }
 
         boolean resultado = servicio.guardarCliente(
             cliente.getNombre(),
@@ -25,9 +33,9 @@ public class ClienteControlador {
         );
 
         if(resultado == true) {
-            return ResponseEntity.ok("Cliente creado correctamente");
+            return ResponseEntity.ok(Collections.singletonList("Cliente creado correctamente"));
         } else {
-            return ResponseEntity.badRequest().body("Error al crear el cliente");
+            return ResponseEntity.badRequest().body(Collections.singletonList("Error al crear el cliente"));
         }
     }
 }
