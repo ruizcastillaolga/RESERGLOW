@@ -1,5 +1,7 @@
 package com.olga.reserglow.datos;
 
+import com.olga.reserglow.excepciones.ValidacionDatosExcepcion;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,7 +13,7 @@ public class EmpresaAlta {
     private String ciudad;
     private String descripcion;
 
-    public List<String> validar() {
+    public void validar() {
 
         List<String> errores = new ArrayList<>();
         if(correo == null || correo.isEmpty()) {
@@ -29,7 +31,10 @@ public class EmpresaAlta {
         if(nombre == null || nombre.isEmpty()) {
             errores.add("El nombre no puede estar vacío");
         }
-        return errores;
+
+        if(!errores.isEmpty()) {
+            throw new ValidacionDatosExcepcion(errores);
+        }
     }
 
     public EmpresaAlta() {

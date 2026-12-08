@@ -1,6 +1,7 @@
 package com.olga.reserglow.controlador;
 
 import com.olga.reserglow.datos.EmpresaAlta;
+import com.olga.reserglow.excepciones.ValidacionDatosExcepcion;
 import com.olga.reserglow.servicio.EmpresaServicio;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -25,24 +26,22 @@ public class EmpresaControlador {
     @PostMapping
     public ResponseEntity<List<String>> crearEmpresa(@RequestBody EmpresaAlta empresa) {
 
-        List<String> errores = empresa.validar();
-        if(!errores.isEmpty()) {
-            return ResponseEntity.badRequest().body(errores);
-        }
+        try {
+            empresa.validar();
 
-        boolean resultado = servicio.guardarEmpresa(
+            servicio.guardarEmpresa(
+                    empresa.getCorreo(),
+                    empresa.getContrasena(),
+                    empresa.getNombre(),
+                    empresa.getCiudad(),
+                    empresa.getDescripcion()
+            );
 
-                empresa.getCorreo(),
-                empresa.getContrasena(),
-                empresa.getNombre(),
-                empresa.getCiudad(),
-                empresa.getDescripcion());
-
-        if (resultado == true) {
             return ResponseEntity.ok(Collections.singletonList("Empresa creada correctamente"));
-        } else {
-            return ResponseEntity.badRequest().body(Collections.singletonList("Error al crear la empresa"));
+        } catch (ValidacionDatosExcepcion exception) {
+            return ResponseEntity.badRequest().body(exception.getErrores());
         }
+
     }
 }
 

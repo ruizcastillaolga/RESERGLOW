@@ -1,6 +1,7 @@
 package com.olga.reserglow.controlador;
 
 import com.olga.reserglow.datos.ClienteAlta;
+import com.olga.reserglow.excepciones.ValidacionDatosExcepcion;
 import com.olga.reserglow.servicio.ClienteServicio;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,22 +21,18 @@ public class ClienteControlador {
 
     @PostMapping
     public ResponseEntity<List<String>> crearCliente(@RequestBody ClienteAlta cliente) {
+        try {
+            cliente.validar();
 
-        List<String> errores = cliente.validar();
-        if(!errores.isEmpty()) {
-            return ResponseEntity.badRequest().body(errores);
-        }
+            servicio.guardarCliente(
+                    cliente.getNombre(),
+                    cliente.getCorreo(),
+                    cliente.getContrasena()
+            );
 
-        boolean resultado = servicio.guardarCliente(
-            cliente.getNombre(),
-            cliente.getCorreo(),
-            cliente.getContrasena()
-        );
-
-        if(resultado == true) {
             return ResponseEntity.ok(Collections.singletonList("Cliente creado correctamente"));
-        } else {
-            return ResponseEntity.badRequest().body(Collections.singletonList("Error al crear el cliente"));
+        } catch (ValidacionDatosExcepcion exception) {
+            return ResponseEntity.badRequest().body(exception.getErrores());
         }
     }
 }

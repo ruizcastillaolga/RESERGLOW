@@ -1,11 +1,15 @@
 package com.olga.reserglow.servicio;
 
 import com.olga.reserglow.entidad.Empresa;
-import com.olga.reserglow.repositorio.ClienteRepositorio;
+import com.olga.reserglow.excepciones.ValidacionDatosExcepcion;
 import com.olga.reserglow.repositorio.EmpresaRepositorio;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 @Service
 public class EmpresaServicio {
 
@@ -15,7 +19,7 @@ public class EmpresaServicio {
         this.empresaRepositorio = empresaRepositorio;
     }
 
-    public boolean guardarEmpresa( String correo, String contrasena, String nombre, String ciudad, String descripcion) {
+    public void guardarEmpresa(String correo, String contrasena, String nombre, String ciudad, String descripcion) {
 
         Empresa empresa = new Empresa();
         empresa.setNombre(nombre);
@@ -25,9 +29,11 @@ public class EmpresaServicio {
         empresa.setCiudad(ciudad);
         empresa.setDescripcion(descripcion);
 
-        empresaRepositorio.save(empresa);
-
-        return true;
-
+        boolean existeEmpresa = empresaRepositorio.existsByNombreAndCorreo(nombre, correo);
+        if (existeEmpresa) {
+            throw new ValidacionDatosExcepcion(Collections.singletonList("La empresa ya existe"));
+        } else {
+            empresaRepositorio.save(empresa);
+        }
     }
 }

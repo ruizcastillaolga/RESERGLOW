@@ -1,5 +1,7 @@
 package com.olga.reserglow.datos;
 
+import com.olga.reserglow.excepciones.ValidacionDatosExcepcion;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,7 +14,7 @@ public class ClienteAlta {
     public ClienteAlta() {
     }
 
-    public List<String> validar() {
+    public void validar() {
 
         List<String> errores = new ArrayList<>();
 
@@ -31,7 +33,10 @@ public class ClienteAlta {
         } else if(!contrasena.matches("^(?=.*[A-Z])(?=.*\\d).*$")) {
             errores.add("La contraseña debe incluir al menos una mayúscula y un dígito");
         }
-        return errores;
+
+        if(!errores.isEmpty()) {
+            throw new ValidacionDatosExcepcion(errores);
+        }
     }
 
     public String getNombre() {
