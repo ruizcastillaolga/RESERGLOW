@@ -4,10 +4,7 @@ import com.olga.reserglow.datos.EmpresaAlta;
 import com.olga.reserglow.excepciones.ValidacionDatosExcepcion;
 import com.olga.reserglow.servicio.EmpresaServicio;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Collections;
 import java.util.List;
@@ -15,6 +12,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/controladorempresa")
+@CrossOrigin(origins = "*", methods= {RequestMethod.GET,RequestMethod.POST})
 public class EmpresaControlador {
 
     private final EmpresaServicio servicio;

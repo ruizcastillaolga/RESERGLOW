@@ -11,6 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/controladorclientes")
+@CrossOrigin(origins = "*", methods= {RequestMethod.GET,RequestMethod.POST})
 public class ClienteControlador {
 
     private final ClienteServicio servicio;
