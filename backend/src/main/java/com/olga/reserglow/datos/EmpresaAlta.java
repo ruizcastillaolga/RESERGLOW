@@ -31,6 +31,12 @@ public class EmpresaAlta {
         if(nombre == null || nombre.isEmpty()) {
             errores.add("El nombre no puede estar vacío");
         }
+        if(ciudad == null || ciudad.isEmpty()) {
+            errores.add("La ciudad no puede estar vacía");
+        }
+        if(descripcion == null || descripcion.isEmpty()) {
+            errores.add("La descripción no puede estar vacía");
+        }
 
         if(!errores.isEmpty()) {
             throw new ValidacionDatosExcepcion(errores);
