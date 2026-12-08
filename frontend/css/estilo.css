@@ -115,3 +115,32 @@ button[type="submit"] {
 button[type="submit"]:hover {
     background: #CC7958;
 }
+
+.contenedor-errores {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 16px;
+    background-color: #ff9f9f;
+    border: 1px solid #8b0000;
+}
+
+.contenedor-errores ul {
+    list-style: disc;
+    margin-left: 25px;
+}
+
+.contenedor-errores li {
+    padding: 8px 0;
+    font-size: 16px;
+}
+
+.contenedor-registro-ok {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 16px;
+    background-color: #3AA38A;
+    border: 1px solid #c7aeae;
+    color: white;
+}
