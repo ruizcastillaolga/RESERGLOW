@@ -7,4 +7,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface ClienteRepositorio extends JpaRepository<Cliente, Integer> {
     boolean existsByCorreo(String correo);
+
+    boolean existsByCorreoAndContrasenaHash(String correo, String contrasenaHash);
 }
