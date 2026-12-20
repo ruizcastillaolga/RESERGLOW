@@ -1,6 +1,7 @@
 package com.olga.reserglow.controlador;
 
 import com.olga.reserglow.datos.EmpresaAlta;
+import com.olga.reserglow.entidad.Empresa;
 import com.olga.reserglow.excepciones.ValidacionDatosExcepcion;
 import com.olga.reserglow.servicio.EmpresaServicio;
 import org.springframework.http.ResponseEntity;
@@ -39,6 +40,11 @@ public class EmpresaControlador {
         } catch (ValidacionDatosExcepcion exception) {
             return ResponseEntity.badRequest().body(exception.getErrores());
         }
+    }
+    @GetMapping
+    public List<Empresa>obtenerEmpresas(String nombreServicio){
+
+        return servicio.obtenerEmpresas(nombreServicio);
 
     }
 }

@@ -36,4 +36,10 @@ public class EmpresaServicio {
             empresaRepositorio.save(empresa);
         }
     }
+
+    public List<Empresa> obtenerEmpresas(String nombreServicio) {
+
+        return EmpresaRepositorio.obtenerEmpresas(nombreServicio);
+
+    }
 }
